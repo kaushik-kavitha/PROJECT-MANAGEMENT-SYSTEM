@@ -9,14 +9,14 @@ export async function register(
   name: string,
   password: string,
   role: Role
-): Promise<{ success: boolean; error?: string }> {
+): Promise<{ success: boolean; user?: User; error?: string }> {
   try {
     const data = await apiFetch<{ token: string; user: User }>("/auth/register", {
       method: "POST",
       body: JSON.stringify({ email, name, password, role }),
     });
     setToken(data.token);
-    return { success: true };
+    return { success: true, user: data.user };
   } catch (error: any) {
     return { success: false, error: error.message || "Registration failed" };
   }
@@ -25,14 +25,14 @@ export async function register(
 export async function login(
   email: string,
   password: string
-): Promise<{ success: boolean; error?: string }> {
+): Promise<{ success: boolean; user?: User; error?: string }> {
   try {
     const data = await apiFetch<{ token: string; user: User }>("/auth/login", {
       method: "POST",
       body: JSON.stringify({ email, password }),
     });
     setToken(data.token);
-    return { success: true };
+    return { success: true, user: data.user };
   } catch (error: any) {
     return { success: false, error: error.message || "Login failed" };
   }

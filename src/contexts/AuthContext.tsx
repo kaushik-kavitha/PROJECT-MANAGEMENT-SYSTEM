@@ -27,18 +27,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = async (email: string, password: string) => {
     const result = await authService.login(email, password);
-    if (result.success) {
-      const currentUser = await authService.getCurrentUser();
-      setUser(currentUser);
+    if (result.success && result.user) {
+      setUser(result.user);
     }
     return result;
   };
 
   const register = async (email: string, name: string, password: string, role: "admin" | "member") => {
     const result = await authService.register(email, name, password, role);
-    if (result.success) {
-      const currentUser = await authService.getCurrentUser();
-      setUser(currentUser);
+    if (result.success && result.user) {
+      setUser(result.user);
     }
     return result;
   };
