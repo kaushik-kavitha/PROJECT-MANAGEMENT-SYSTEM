@@ -144,6 +144,12 @@ export default function DashboardPage() {
 
   return (
     <AppLayout>
+      <div className="mb-6">
+        <p className="text-lg font-semibold text-red-600">
+          {isAdmin ? "Hi, admin" : "Hi, member"}
+        </p>
+      </div>
+
       <div className="mb-6 flex items-center justify-between">
         <div>
           <h1 className="text-xl font-semibold text-foreground">Projects</h1>
